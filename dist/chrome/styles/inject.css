@@ -79,6 +79,19 @@
   display: inline-block;
 }
 
+[imt-state="dual"] .immersive-translate-auto-unlock-translation-line-limit {
+  display: -webkit-box !important;
+  -webkit-box-orient: vertical !important;
+  -webkit-line-clamp: 4 !important;
+  overflow: hidden !important;
+  max-inline-size: 100%;
+}
+
+[imt-state="dual"] .immersive-translate-target-translation-inline-wrapper >
+  .immersive-translate-auto-unlock-translation-line-limit {
+  display: -webkit-inline-box !important;
+}
+
 .imt-mouse-hover-power-user-compare
   .immersive-translate-target-translation-block-wrapper {
   background-color: rgba(226, 60, 124, 0.12);

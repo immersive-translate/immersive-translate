@@ -1542,14 +1542,15 @@ a.settings-v2-about-info-card:hover { background: var(--settings-surface-muted);
 .settings-v2-subtitle-page .settings-v2-form-copy strong { font-weight: 500; line-height: 21px; }
 .settings-v2-subtitle-page .settings-v2-form-copy small { line-height: 18px; }
 .settings-v2-subtitle-support-cards { display: flex; flex-direction: column; gap: 16px; }
-.settings-v2-subtitle-support-cards .settings-v2-subtitle-auto-adapt-card { gap: 0; padding: 0; overflow: hidden; }
-.settings-v2-subtitle-page .settings-v2-subtitle-auto-adapt-card > .settings-v2-form-row { padding: 16px; }
-.settings-v2-subtitle-page .settings-v2-subtitle-auto-adapt-card > .settings-v2-form-row + .settings-v2-form-row { padding-right: 32px; padding-left: 32px; border-top: 1px solid var(--settings-border); background: var(--settings-surface-muted); }
+.settings-v2-manga-page .settings-v2-manga-auto-adapt-card { margin-top: 16px; }
+.settings-v2-subtitle-support-cards .settings-v2-subtitle-auto-adapt-card, .settings-v2-manga-page .settings-v2-manga-auto-adapt-card { gap: 0; padding: 0; overflow: hidden; }
+.settings-v2-subtitle-page .settings-v2-subtitle-auto-adapt-card > .settings-v2-form-row, .settings-v2-manga-page .settings-v2-manga-auto-adapt-card > .settings-v2-form-row { padding: 16px; }
+.settings-v2-subtitle-page .settings-v2-subtitle-auto-adapt-card > .settings-v2-form-row + .settings-v2-form-row, .settings-v2-manga-page .settings-v2-manga-auto-adapt-card > .settings-v2-form-row + .settings-v2-form-row { padding-right: 32px; padding-left: 32px; border-top: 1px solid var(--settings-border); background: var(--settings-surface-muted); }
 @media (max-width: 540px) {
-  .settings-v2-subtitle-page .settings-v2-subtitle-auto-adapt-card > .settings-v2-form-row + .settings-v2-form-row { padding-right: 16px; padding-left: 16px; }
+  .settings-v2-subtitle-page .settings-v2-subtitle-auto-adapt-card > .settings-v2-form-row + .settings-v2-form-row, .settings-v2-manga-page .settings-v2-manga-auto-adapt-card > .settings-v2-form-row + .settings-v2-form-row { padding-right: 16px; padding-left: 16px; }
 }
 /* Generated from the preceding viewport rules. */
-  :where(html.settings-v2-mobile) .settings-v2-subtitle-page .settings-v2-subtitle-auto-adapt-card > .settings-v2-form-row + .settings-v2-form-row { padding-right: 16px; padding-left: 16px; }
+  :where(html.settings-v2-mobile) .settings-v2-subtitle-page .settings-v2-subtitle-auto-adapt-card > .settings-v2-form-row + .settings-v2-form-row, :where(html.settings-v2-mobile) .settings-v2-manga-page .settings-v2-manga-auto-adapt-card > .settings-v2-form-row + .settings-v2-form-row { padding-right: 16px; padding-left: 16px; }
 
 
 .settings-v2-subtitle-display { overflow: hidden; border: 1px solid var(--settings-border); border-radius: 16px; }

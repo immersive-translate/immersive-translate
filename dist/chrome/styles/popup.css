@@ -1205,6 +1205,18 @@ select.min-select-no-arrow {
   overflow: hidden;
 }
 
+/* 滚动容器保留键盘滚动能力，去掉容器本身的浏览器默认焦点外框。 */
+.custom-select-content:focus,
+.drawer-body:focus,
+.drawer-body-hover > .popup-drawer-container:focus,
+.drawer-body-selection > .popup-drawer-container:focus,
+.drawer-body-more-settings > .more-settings-drawer:focus,
+.select-drawer-body > .imt-dropdown--drawer > ul:focus,
+.popup-mode-height-locked > .popup-content:focus,
+.simple-mode-dialog #simple-mode-details:focus {
+  outline: none;
+}
+
 /*
  * Popup 抽屉滚动条：默认保持低对比，悬停时增强可见性，拖动时才使用品牌色。
  * 轨道透明，避免在 316px 的紧凑工作区内形成额外的视觉分栏。

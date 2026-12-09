@@ -858,6 +858,7 @@ html[data-settings-v2-theme="dark"] .notie-alert.notie-background-warning { --se
 .settings-v2-service-verification[data-state="success"] { color: var(--settings-success); }
 .settings-v2-service-verification a { color: inherit; text-decoration: underline; }
 .settings-v2-service-test-group { display: flex; align-items: center; gap: 16px; margin-left: auto; }
+.settings-v2-service-verification-results { display: flex; flex-direction: column; min-width: 0; }
 .settings-v2-service-verify-button { width: auto; min-width: 88px; }
 .settings-v2-input-rules-card { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .settings-v2-input-rules-card p { margin: 0; }

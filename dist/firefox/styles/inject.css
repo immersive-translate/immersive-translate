@@ -1,29 +1,4 @@
-:root {
-  --immersive-translate-theme-underline-borderColor: #72ece9;
-  --immersive-translate-theme-nativeUnderline-borderColor: #72ece9;
-  --immersive-translate-theme-nativeDashed-borderColor: #72ece9;
-  --immersive-translate-theme-nativeDotted-borderColor: #72ece9;
-  --immersive-translate-theme-highlight-backgroundColor: #ffff00;
-  --immersive-translate-theme-dashed-borderColor: #59c1bd;
-  --immersive-translate-theme-blockquote-borderColor: #cc3355;
-  --immersive-translate-theme-thinDashed-borderColor: #ff374f;
-  --immersive-translate-theme-dashedBorder-borderColor: #94a3b8;
-  --immersive-translate-theme-dashedBorder-borderRadius: 0;
-  --immersive-translate-theme-solidBorder-borderColor: #94a3b8;
-  --immersive-translate-theme-solidBorder-borderRadius: 0;
-  --immersive-translate-theme-dotted-borderColor: #94a3b8;
-  --immersive-translate-theme-wavy-borderColor: #72ece9;
-  --immersive-translate-theme-dividingLine-borderColor: #94a3b8;
-  --immersive-translate-theme-grey-textColor: #2f4f4f;
-  --immersive-translate-theme-marker-backgroundColor: #fbda41;
-  --immersive-translate-theme-marker-backgroundColor-rgb: 251, 218, 65;
-  --immersive-translate-theme-marker2-backgroundColor: #ffff00;
-  --immersive-translate-theme-background-backgroundColor: #dbafaf;
-  --immersive-translate-theme-background-backgroundColor-rgb: 219, 175, 175;
-  --immersive-translate-theme-background-backgroundOpacity: 12;
-  --immersive-translate-theme-opacity-opacity: 10;
-}
-
+/* Resolve theme defaults on translated elements to avoid invalidating the page root. */
 [imt-state="dual"] .immersive-translate-target-translation-pre-whitespace {
   white-space: pre-wrap !important;
 }
@@ -118,13 +93,13 @@
 [imt-state="translation"] .immersive-translate-target-translation-theme-grey-inner,
 [imt-state="translation"]
   [data-imt-translation-only="1"].immersive-translate-target-inner.immersive-translate-target-translation-theme-grey {
-  color: var(--immersive-translate-theme-grey-textColor);
+  color: var(--immersive-translate-theme-grey-textColor, #2f4f4f);
 }
 
 [imt-state="dual"]
   .immersive-translate-target-translation-theme-underline-inner {
   border-bottom: 1px solid
-    var(--immersive-translate-theme-underline-borderColor) !important;
+    var(--immersive-translate-theme-underline-borderColor, #72ece9) !important;
 }
 
 [imt-state="dual"]
@@ -135,15 +110,16 @@
   [data-imt-translation-only="1"].immersive-translate-target-inner.immersive-translate-target-translation-theme-nativeUnderline {
   text-decoration: underline !important;
   text-decoration-color: var(
-    --immersive-translate-theme-nativeUnderline-borderColor
+    --immersive-translate-theme-nativeUnderline-borderColor, #72ece9
   ) !important;
 }
 
 [imt-state="dual"]
   .immersive-translate-target-translation-block-wrapper-theme-dashedBorder {
-  border: 1px dashed var(--immersive-translate-theme-dashedBorder-borderColor) !important;
+  border: 1px dashed
+    var(--immersive-translate-theme-dashedBorder-borderColor, #94a3b8) !important;
   border-radius: var(
-    --immersive-translate-theme-dashedBorder-borderRadius
+    --immersive-translate-theme-dashedBorder-borderRadius, 0
   ) !important;
   padding: 6px;
   margin-top: 2px;
@@ -152,18 +128,20 @@
 
 [imt-state="dual"]
   .immersive-translate-target-translation-inline-wrapper-theme-dashedBorder {
-  border: 1px dashed var(--immersive-translate-theme-dashedBorder-borderColor) !important;
+  border: 1px dashed
+    var(--immersive-translate-theme-dashedBorder-borderColor, #94a3b8) !important;
   border-radius: var(
-    --immersive-translate-theme-dashedBorder-borderRadius
+    --immersive-translate-theme-dashedBorder-borderRadius, 0
   ) !important;
   padding: 2px;
 }
 
 [imt-state="dual"]
   .immersive-translate-target-translation-block-wrapper-theme-solidBorder {
-  border: 1px solid var(--immersive-translate-theme-solidBorder-borderColor) !important;
+  border: 1px solid
+    var(--immersive-translate-theme-solidBorder-borderColor, #94a3b8) !important;
   border-radius: var(
-    --immersive-translate-theme-solidBorder-borderRadius
+    --immersive-translate-theme-solidBorder-borderRadius, 0
   ) !important;
   padding: 6px;
   margin-top: 2px;
@@ -172,9 +150,10 @@
 
 [imt-state="dual"]
   .immersive-translate-target-translation-inline-wrapper-theme-solidBorder {
-  border: 1px solid var(--immersive-translate-theme-solidBorder-borderColor) !important;
+  border: 1px solid
+    var(--immersive-translate-theme-solidBorder-borderColor, #94a3b8) !important;
   border-radius: var(
-    --immersive-translate-theme-solidBorder-borderRadius
+    --immersive-translate-theme-solidBorder-borderRadius, 0
   ) !important;
   padding: 2px;
 }
@@ -187,7 +166,7 @@
   [data-imt-translation-only="1"].immersive-translate-target-inner.immersive-translate-target-translation-theme-nativeDashed {
   text-decoration: underline !important;
   text-decoration-color: var(
-    --immersive-translate-theme-nativeDashed-borderColor
+    --immersive-translate-theme-nativeDashed-borderColor, #72ece9
   ) !important;
   text-decoration-style: dashed !important;
 }
@@ -195,13 +174,13 @@
 [imt-state="dual"]
   .immersive-translate-target-translation-theme-thinDashed-inner {
   border-bottom: 1px dashed
-    var(--immersive-translate-theme-thinDashed-borderColor) !important;
+    var(--immersive-translate-theme-thinDashed-borderColor, #ff374f) !important;
 }
 
 [imt-state="dual"] .immersive-translate-target-translation-theme-dotted-inner {
   background-image: linear-gradient(
     to right,
-    var(--immersive-translate-theme-dotted-borderColor) 30%,
+    var(--immersive-translate-theme-dotted-borderColor, #94a3b8) 30%,
     rgba(255, 255, 255, 0) 0%
   );
   background-position: bottom;
@@ -218,7 +197,7 @@
   [data-imt-translation-only="1"].immersive-translate-target-inner.immersive-translate-target-translation-theme-nativeDotted {
   text-decoration: underline !important;
   text-decoration-color: var(
-    --immersive-translate-theme-nativeDotted-borderColor
+    --immersive-translate-theme-nativeDotted-borderColor, #72ece9
   ) !important;
   text-decoration-style: dotted !important;
 }
@@ -229,7 +208,7 @@
   [data-imt-translation-only="1"].immersive-translate-target-inner.immersive-translate-target-translation-theme-wavy {
   text-decoration: underline !important;
   text-decoration-color: var(
-    --immersive-translate-theme-wavy-borderColor
+    --immersive-translate-theme-wavy-borderColor, #72ece9
   ) !important;
   text-decoration-style: wavy !important;
 }
@@ -237,8 +216,8 @@
 [imt-state="dual"] .immersive-translate-target-translation-theme-dashed-inner {
   background: linear-gradient(
       to right,
-      var(--immersive-translate-theme-dashed-borderColor) 0%,
-      var(--immersive-translate-theme-dashed-borderColor) 50%,
+      var(--immersive-translate-theme-dashed-borderColor, #59c1bd) 0%,
+      var(--immersive-translate-theme-dashed-borderColor, #59c1bd) 50%,
       transparent 50%,
       transparent 100%
     )
@@ -254,7 +233,7 @@
   max-width: 80px;
   width: 10%;
   border-top: 1px dashed
-    var(--immersive-translate-theme-dividingLine-borderColor);
+    var(--immersive-translate-theme-dividingLine-borderColor, #94a3b8);
   padding-top: 8px;
 }
 
@@ -262,7 +241,7 @@
   .immersive-translate-target-translation-inline-wrapper-theme-dividingLine::before {
   content: "";
   border-left: 1px dashed
-    var(--immersive-translate-theme-dividingLine-borderColor);
+    var(--immersive-translate-theme-dividingLine-borderColor, #94a3b8);
   max-height: 16px;
   height: 16px;
   padding-left: 8px;
@@ -274,7 +253,7 @@
   .immersive-translate-target-translation-theme-highlight-inner,
 [imt-state="translation"]
   [data-imt-translation-only="1"].immersive-translate-target-inner.immersive-translate-target-translation-theme-highlight {
-  background: var(--immersive-translate-theme-highlight-backgroundColor);
+  background: var(--immersive-translate-theme-highlight-backgroundColor, #ffff00);
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
 }
@@ -287,22 +266,22 @@
 [imt-state="dual"] .immersive-translate-target-translation-theme-marker2-inner {
   font-weight: bold;
   text-shadow: 10px 0px 3px
-      var(--immersive-translate-theme-marker2-backgroundColor),
-    16px 3px 9px var(--immersive-translate-theme-marker2-backgroundColor),
-    2px 0px 6px var(--immersive-translate-theme-marker2-backgroundColor),
-    -12px 0px 12px var(--immersive-translate-theme-marker2-backgroundColor) !important;
+      var(--immersive-translate-theme-marker2-backgroundColor, #ffff00),
+    16px 3px 9px var(--immersive-translate-theme-marker2-backgroundColor, #ffff00),
+    2px 0px 6px var(--immersive-translate-theme-marker2-backgroundColor, #ffff00),
+    -12px 0px 12px var(--immersive-translate-theme-marker2-backgroundColor, #ffff00) !important;
 }
 
 [imt-state="dual"] .immersive-translate-target-translation-theme-marker-inner {
   /* TODO: add more texture */
   background: linear-gradient(
     to right,
-    rgba(var(--immersive-translate-theme-marker-backgroundColor-rgb), 0.1),
-    rgba(var(--immersive-translate-theme-marker-backgroundColor-rgb), 0.9) 3%,
-    rgba(var(--immersive-translate-theme-marker-backgroundColor-rgb), 0.9) 35%,
-    rgba(var(--immersive-translate-theme-marker-backgroundColor-rgb), 0.9) 70%,
-    rgba(var(--immersive-translate-theme-marker-backgroundColor-rgb), 0.8) 95%,
-    rgba(var(--immersive-translate-theme-marker-backgroundColor-rgb), 0.3)
+    rgba(var(--immersive-translate-theme-marker-backgroundColor-rgb, 251, 218, 65), 0.1),
+    rgba(var(--immersive-translate-theme-marker-backgroundColor-rgb, 251, 218, 65), 0.9) 3%,
+    rgba(var(--immersive-translate-theme-marker-backgroundColor-rgb, 251, 218, 65), 0.9) 35%,
+    rgba(var(--immersive-translate-theme-marker-backgroundColor-rgb, 251, 218, 65), 0.9) 70%,
+    rgba(var(--immersive-translate-theme-marker-backgroundColor-rgb, 251, 218, 65), 0.8) 95%,
+    rgba(var(--immersive-translate-theme-marker-backgroundColor-rgb, 251, 218, 65), 0.3)
   );
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
@@ -339,7 +318,8 @@
 
 [imt-state="dual"]
   .immersive-translate-target-translation-block-wrapper-theme-blockquote {
-  border-left: 4px solid var(--immersive-translate-theme-blockquote-borderColor) !important;
+  border-left: 4px solid
+    var(--immersive-translate-theme-blockquote-borderColor, #cc3355) !important;
   padding-left: 12px !important;
   margin-top: 4px;
   margin-bottom: 4px;
@@ -372,7 +352,7 @@
 
 [imt-state="dual"] .immersive-translate-target-translation-theme-opacity-inner {
   filter: opacity(
-    calc(var(--immersive-translate-theme-opacity-opacity) * 1%)
+    calc(var(--immersive-translate-theme-opacity-opacity, 10) * 1%)
   ) !important;
   transition: filter 0.3s ease !important;
   border-radius: 10px;
@@ -388,7 +368,7 @@
 [imt-state="dual"]
   .immersive-translate-target-translation-theme-opacity-inner:hover {
   filter: opacity(
-    calc(var(--immersive-translate-theme-opacity-opacity) * 1%)
+    calc(var(--immersive-translate-theme-opacity-opacity, 10) * 1%)
   ) !important;
   transition: filter 0.3s ease !important;
   border-radius: 10px;
@@ -421,8 +401,8 @@
   .immersive-translate-target-translation-block-wrapper-theme-background {
   margin: 8px 0;
   background: rgba(
-    var(--immersive-translate-theme-background-backgroundColor-rgb),
-    calc(var(--immersive-translate-theme-background-backgroundOpacity) * 1%)
+    var(--immersive-translate-theme-background-backgroundColor-rgb, 219, 175, 175),
+    calc(var(--immersive-translate-theme-background-backgroundOpacity, 12) * 1%)
   );
   border-radius: 4px;
   box-shadow: unset !important;
@@ -432,8 +412,8 @@
 [imt-state="dual"]
   .immersive-translate-target-translation-theme-background-inner {
   background: rgba(
-    var(--immersive-translate-theme-background-backgroundColor-rgb),
-    calc(var(--immersive-translate-theme-background-backgroundOpacity) * 1%)
+    var(--immersive-translate-theme-background-backgroundColor-rgb, 219, 175, 175),
+    calc(var(--immersive-translate-theme-background-backgroundOpacity, 12) * 1%)
   );
   padding-left: 6px;
   padding-right: 6px;

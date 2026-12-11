@@ -444,7 +444,7 @@ html[data-settings-v2-theme="dark"] .notie-alert.notie-background-warning { --se
 .settings-v2-service-latency[data-state="success"] { color: var(--settings-success); }
 .settings-v2-service-latency[data-state="error"] { color: var(--settings-error); }
 .settings-v2-service-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 10px; min-width: 0; }
-.settings-v2-service-default { display: grid; min-width: 82px; min-height: 40px; padding: 8px 12px; box-sizing: border-box; color: #ec4c8c; font-size: 14px; text-align: center; border: 1px solid #ec4c8c; border-radius: 8px; place-items: center; }
+.settings-v2-service-default { display: grid; box-sizing: border-box; color: #ec4c8c; text-align: center; border: 1px solid #ec4c8c; place-items: center; }
 .settings-v2-service-visibility { display: inline-grid; flex: 0 0 30px; width: 30px; height: 18px; cursor: pointer; }
 .settings-v2-service-visibility input { -webkit-appearance: none; appearance: none; width: 30px; height: 18px; margin: 0; background: #c9c9c9; border-radius: 999px; cursor: pointer; transition: background .15s ease; }
 .settings-v2-service-visibility input::after { display: block; width: 14px; height: 14px; margin: 2px; content: ""; background: white; border-radius: 50%; transition: transform .15s ease; }

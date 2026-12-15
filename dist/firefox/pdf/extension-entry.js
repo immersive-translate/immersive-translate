@@ -5,13 +5,25 @@ function main() {
   const iframe = document.querySelector("iframe");
   // read the file param
   const urlObj = new URL(window.location.href);
+  const iframeUrl = new URL(iframe.dataset.src);
+  const entry = urlObj.searchParams.get("pdf_entry");
   let filePath = urlObj.searchParams.get("file");
+  if (entry === "pdf_popup" || entry === "pdf_right_menu") {
+    urlObj.searchParams.delete("pdf_entry");
+    try {
+      window.history.replaceState(window.history.state, "", urlObj.href);
+      if (filePath) iframeUrl.searchParams.set("pdf_entry", entry);
+    } catch {
+      // 无法清理入口时仍正常打开文件，不重复透传。
+    }
+  }
   if (!filePath) {
     restorePdf();
     hiddenLoading();
     return;
   }
 
+  iframe.src = iframeUrl.href;
   let fileIndex = filePath.indexOf("file:///");
   if (fileIndex < 0) fileIndex = filePath.indexOf("http://");
   if (fileIndex < 0) fileIndex = filePath.indexOf("https://");
@@ -38,10 +50,9 @@ function main() {
     });
 
   function restorePdf(filepath) {
-    const iframeUrlObj = new URL(iframe.getAttribute("src"));
-    iframeUrlObj.search = "";
-    if (filepath) iframeUrlObj.searchParams.set("file", filepath);
-    iframe.setAttribute("src", iframeUrlObj.toString());
+    iframeUrl.searchParams.delete("file");
+    if (filepath) iframeUrl.searchParams.set("file", filepath);
+    iframe.src = iframeUrl.href;
   }
 
   function getDecodedFileName(url) {

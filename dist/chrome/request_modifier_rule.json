@@ -497,7 +497,35 @@
       ]
     },
     "condition": {
-      "urlFilter": "https://*.(klimv1|jfimv2).xyz/images*",
+      "urlFilter": "https://*.klimv1.xyz/images*",
+      "requestDomains": ["klimv1.xyz"],
+      "resourceTypes": [
+        "xmlhttprequest"
+      ],
+      "domainType": "thirdParty",
+      "initiatorDomains": [
+        "cfhamdkdjgoelclgllcoikbckcfpaklj",
+        "bpoadfkcbjbfhfodiogcnhhhpibjhbnh",
+        "amkbmndfnliijdhojkpoglbnaaahippg"
+      ]
+    }
+  },
+  {
+    "id": 330,
+    "priority": 2,
+    "action": {
+      "type": "modifyHeaders",
+      "requestHeaders": [
+        {
+          "header": "referer",
+          "operation": "set",
+          "value": "https://klz9.com"
+        }
+      ]
+    },
+    "condition": {
+      "urlFilter": "https://j2.jfimv2.xyz/images3/*",
+      "requestDomains": ["j2.jfimv2.xyz"],
       "resourceTypes": [
         "xmlhttprequest"
       ],
@@ -862,6 +890,90 @@
     },
     "condition": {
       "urlFilter": "https://img2mw.xyz/manhwas/*",
+      "resourceTypes": [
+        "xmlhttprequest"
+      ],
+      "domainType": "thirdParty",
+      "initiatorDomains": [
+        "cfhamdkdjgoelclgllcoikbckcfpaklj",
+        "bpoadfkcbjbfhfodiogcnhhhpibjhbnh",
+        "amkbmndfnliijdhojkpoglbnaaahippg"
+      ]
+    }
+  },
+  {
+    "id": 327,
+    "priority": 1,
+    "action": {
+      "type": "modifyHeaders",
+      "requestHeaders": [
+        {
+          "header": "referer",
+          "operation": "set",
+          "value": "https://rawdex.net/"
+        }
+      ]
+    },
+    "condition": {
+      "urlFilter": "https://img.rawdex.net/manga_*",
+      "resourceTypes": [
+        "xmlhttprequest"
+      ],
+      "domainType": "thirdParty",
+      "initiatorDomains": [
+        "cfhamdkdjgoelclgllcoikbckcfpaklj",
+        "bpoadfkcbjbfhfodiogcnhhhpibjhbnh",
+        "amkbmndfnliijdhojkpoglbnaaahippg"
+      ]
+    }
+  },
+  {
+    "id": 328,
+    "priority": 1,
+    "action": {
+      "type": "modifyHeaders",
+      "requestHeaders": [
+        {
+          "header": "referer",
+          "operation": "set",
+          "value": "https://asurascanz.com/"
+        }
+      ]
+    },
+    "condition": {
+      "urlFilter": "https://asurascans.imagemanga.online/*",
+      "requestDomains": [
+        "asurascans.imagemanga.online"
+      ],
+      "resourceTypes": [
+        "xmlhttprequest"
+      ],
+      "domainType": "thirdParty",
+      "initiatorDomains": [
+        "cfhamdkdjgoelclgllcoikbckcfpaklj",
+        "bpoadfkcbjbfhfodiogcnhhhpibjhbnh",
+        "amkbmndfnliijdhojkpoglbnaaahippg"
+      ]
+    }
+  },
+  {
+    "id": 329,
+    "priority": 1,
+    "action": {
+      "type": "modifyHeaders",
+      "requestHeaders": [
+        {
+          "header": "referer",
+          "operation": "set",
+          "value": "https://www.postype.com/"
+        }
+      ]
+    },
+    "condition": {
+      "urlFilter": "https://d2ufj6gm1gtdrc.cloudfront.net/*",
+      "requestDomains": [
+        "d2ufj6gm1gtdrc.cloudfront.net"
+      ],
       "resourceTypes": [
         "xmlhttprequest"
       ],

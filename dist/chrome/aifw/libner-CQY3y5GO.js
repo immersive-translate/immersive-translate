@@ -13147,6 +13147,11 @@ ${s}`);
               const D = `var ortWasmThreaded=(function(){var _scriptDir;return ${B.toString()}})();`;
               F.mainScriptUrlOrBlob = new Blob([D], { type: "text/javascript" });
             }
+            // 扩展补丁：将已校验的 WASM 直接交给 Emscripten，禁止按 URL 二次下载。
+            if (p.verifiedWasm) {
+              F.wasmBinary = p.verifiedWasm.get("wasm/" + E);
+              if (!F.wasmBinary) throw new Error("OneAIFW 未锁定的 WASM: " + E);
+            }
             B(F).then(((D) => {
               e = !1, t = !0, s = D, L();
             }), ((D) => {
@@ -13684,6 +13689,12 @@ async function tryCache(d, ...n) {
     }
 }
 async function getModelFile(d, n, o = !0, u = {}) {
+  // 扩展补丁：托管模式下只读取已校验的模型和配置，缺失时不进入远程回退。
+  if (env$1.verifiedModels) {
+    const bytes = env$1.verifiedModels.get(`models/${d}/${n}`);
+    if (!bytes && o) throw new Error(`OneAIFW 未锁定的模型文件: ${d}/${n}`);
+    return bytes ?? null;
+  }
   if (!env$1.allowLocalModels) {
     if (u.local_files_only)
       throw Error("Invalid configuration detected: local models are disabled (`env.allowLocalModels=false`) but you have requested to only use local models (`local_files_only=true`).");
@@ -21985,7 +21996,9 @@ if (!BROWSER_ENV) {
   if (!sharp) throw new Error("Unable to load image processing library.");
 }
 let MODELS_BASE = "";
-function initEnv({ wasmBase: d = "/wasm/", modelsBase: n = "", threads: o, simd: u, customCache: l } = {}) {
+function initEnv({ wasmBase: d = "/wasm/", modelsBase: n = "", threads: o, simd: u, customCache: l, verifiedModels, verifiedWasm } = {}) {
+  env$1.verifiedModels = verifiedModels;
+  env$1.backends.onnx.wasm.verifiedWasm = verifiedWasm;
   if (env$1.allowLocalModels = !0, env$1.useBrowserCache = !0, env$1.backends.onnx.wasm.wasmPaths = d, MODELS_BASE = n || "", MODELS_BASE) {
     const h = MODELS_BASE.endsWith("/") ? MODELS_BASE.slice(0, -1) : MODELS_BASE;
     /^https?:\/\//i.test(h) ? (env$1.allowRemoteModels = !0, env$1.allowLocalModels = !1, env$1.remoteHost = h + "/", env$1.remotePathTemplate = "{model}/", console.debug("[aifw-js] using remote models base:", h)) : env$1.localModelPath = h;

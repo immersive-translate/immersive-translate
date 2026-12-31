@@ -1,11 +1,10 @@
-let pdfReady = false;
-
 function main() {
-  globalThis.addEventListener("message", listenMessage);
   const iframe = document.querySelector("iframe");
   // read the file param
   const urlObj = new URL(window.location.href);
   const iframeUrl = new URL(iframe.dataset.src);
+  const viewerOrigin = iframeUrl.origin;
+  const viewerReady = listenToViewer(iframe, viewerOrigin);
   const entry = urlObj.searchParams.get("pdf_entry");
   let filePath = urlObj.searchParams.get("file");
   if (entry === "pdf_popup" || entry === "pdf_right_menu") {
@@ -36,12 +35,12 @@ function main() {
     return response.blob();
   })
     .then((blob) => {
-      waitIframeLoad().then(function () {
+      viewerReady.then(function () {
         iframe.contentWindow.postMessage({
           type: "pdf-local-file",
           blob: blob,
           fileName: getDecodedFileName(filePath),
-        }, "*");
+        }, viewerOrigin);
       });
     }).catch(function (err) {
       console.error(err);
@@ -62,32 +61,28 @@ function main() {
   }
 }
 
-function waitIframeLoad() {
-  return new Promise(function (resolve, reject) {
-    if (pdfReady) return resolve();
-
-    function listenMessage(event) {
-      if (event.data && event.data.type == "pdf-ready") {
-        return resolve();
+// 在加载 iframe 前开始监听，兼容阅读器先就绪和文件先下载完成两种顺序。
+function listenToViewer(iframe, viewerOrigin) {
+  return new Promise((resolve) => {
+    globalThis.addEventListener("message", (event) => {
+      if (
+        event.origin !== viewerOrigin || event.source !== iframe.contentWindow
+      ) {
+        return;
       }
-    }
-    globalThis.addEventListener("message", listenMessage);
+      const data = event.data;
+      if (!data) return;
+      if (data.type === "pdf-ready") {
+        resolve();
+      } else if (data.type === "pdf-loaded") {
+        hiddenLoading();
+      } else if (data.type === "update-title") {
+        document.title = data.title;
+      }
+    });
   });
 }
 
-function listenMessage(event) {
-  const data = event.data;
-  if (!data) return;
-  if (data.type == "pdf-ready") {
-    pdfReady = true;
-  }
-  if (data.type == "pdf-loaded") {
-    hiddenLoading();
-  }
-  if (data.type == "update-title") {
-    document.title = data.title;
-  }
-}
 function hiddenLoading() {
   const ele = document.getElementById("loading");
   if (!ele) return;

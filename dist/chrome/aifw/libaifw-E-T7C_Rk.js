@@ -499,135 +499,9 @@ async function Xe() {
   const i = await o.arrayBuffer(), { instance: f } = await WebAssembly.instantiate(i, e), d = f.exports;
   return (!d.aifw_malloc || !d.aifw_free_sized) && console.warn("alloc exports missing; available exports:", Object.keys(d)), d;
 }
-const tn = "https://raw.githubusercontent.com/funstory-ai/OneAIFW-Assets/main/", en = "https://huggingface.co/immersiveL/OneAIFW-Assets/resolve/main/", nn = "https://www.modelscope.cn/models/awwaawwa/OneAIFW-Assets/resolve/master/", oe = "0.3.1", D = "models/", rn = "managed", an = "managed", on = "managed", pe = "funstory-ai/neurobert-mini", ye = "0xa7c4bfc5e2b7cfdfce2012b38e6eca712b433c4ed47ffc973ee9e3964056834a", Se = "ckiplab/bert-tiny-chinese-ner", Be = "0x0d723d495d0365236e12e51abbcb97407e8d1f51ec3154656e9267de31fc9ce6", te = "wasm/", be = "ort-wasm-simd.wasm", ge = 1, ve = !0, Me = "0x0c1482593eb573d11e6e6c5539cf5436a323e4d49b843135317f053ab0523277";
-function ie(e, n) {
-  const r = String(e || "").split(".").map((f) => parseInt(f, 10) || 0), o = String(n || "").split(".").map((f) => parseInt(f, 10) || 0), i = Math.max(r.length, o.length);
-  for (let f = 0; f < i; f++) {
-    const d = r[f] || 0, S = o[f] || 0;
-    if (d > S) return 1;
-    if (d < S) return -1;
-  }
-  return 0;
-}
-async function ae(e) {
-  const n = e instanceof ArrayBuffer ? new Uint8Array(e) : e instanceof Uint8Array ? e : new Uint8Array(e), r = Ue.sha3_256.create();
-  return r.update(n), "0x" + r.hex();
-}
-async function Q(e, n) {
-  try {
-    if (typeof caches < "u" && caches?.open) {
-      const o = await caches.open(n);
-      let i = await o.match(e);
-      if (i && i.ok) return i.clone();
-      if (i = await fetch(e, { cache: "no-store" }), !i.ok) throw new Error(`fetch ${e} failed: ${i.status}`);
-      return await o.put(e, i.clone()), i.clone();
-    }
-  } catch (o) {
-    console.warn("[aifw-js] CacheStorage not available or failed, fallback to network", o);
-  }
-  const r = await fetch(e, { cache: "no-store" });
-  if (!r.ok) throw new Error(`fetch ${e} failed: ${r.status}`);
-  return r;
-}
-async function sn({ assetsBase: e, enModelId: n, zhModelId: r, ortName: o, remoteVersion: i }) {
-  if (!i) throw new Error("[aifw-js] invalid assets source: missing version in hello.json");
-  if (ie(oe, i) > 0)
-    throw new Error(`[aifw-js] assets version too old: required<=${oe}, got ${i}`);
-  const f = `oneaifw-assets-v${i}`;
-  try {
-    await Q(e + "hello.json", f);
-  } catch {
-  }
-  const d = e + `${D}${n}/onnx/model_quantized.onnx`, _ = await (await Q(d, f)).arrayBuffer(), E = await ae(_);
-  if (E.toLowerCase() !== ye.toLowerCase())
-    throw new Error(`[aifw-js] EN model hash mismatch: got ${E}, expected ${ye}`);
-  const I = e + `${D}${r}/onnx/model_quantized.onnx`, b = await (await Q(I, f)).arrayBuffer(), v = await ae(b);
-  if (v.toLowerCase() !== Be.toLowerCase())
-    throw new Error(`[aifw-js] ZH model hash mismatch: got ${v}, expected ${Be}`);
-  const p = e + `${te}${o}`, g = await (await Q(p, f)).arrayBuffer(), x = await ae(g);
-  if (x.toLowerCase() !== Me.toLowerCase())
-    throw new Error(`[aifw-js] ORT wasm hash mismatch: got ${x}, expected ${Me}`);
-  async function L(B) {
-    const z = e + `${D}${B}/`, T = [
-      "tokenizer.json",
-      "tokenizer_config.json",
-      "config.json",
-      "special_tokens_map.json",
-      "vocab.txt"
-    ];
-    for (const F of T) {
-      const C = z + F, U = await Q(C, f);
-      if (!U.ok) throw new Error(`[aifw-js] prefetch failed: ${C} status=${U.status}`);
-    }
-  }
-  return await L(n), await L(r), { remoteVersion: i, cacheName: f };
-}
-async function cn(e, n, r) {
-  if (typeof caches > "u" || !caches?.keys) return null;
-  const f = (await caches.keys()).filter((_) => typeof _ == "string" && _.startsWith("oneaifw-assets-v")).sort((_, E) => ie(E.slice(18), _.slice(18))).filter((_) => ie(_.slice(18), oe) >= 0), d = [
-    `${D}${e}/onnx/model_quantized.onnx`,
-    `${D}${n}/onnx/model_quantized.onnx`,
-    `${te}${r}`
-  ], S = [
-    `${D}${e}/tokenizer.json`,
-    `${D}${e}/tokenizer_config.json`,
-    `${D}${e}/config.json`,
-    `${D}${e}/special_tokens_map.json`,
-    `${D}${e}/vocab.txt`,
-    `${D}${n}/tokenizer.json`,
-    `${D}${n}/tokenizer_config.json`,
-    `${D}${n}/config.json`,
-    `${D}${n}/special_tokens_map.json`,
-    `${D}${n}/vocab.txt`
-  ];
-  for (const _ of f)
-    try {
-      const E = await caches.open(_), I = await E.keys();
-      if (!I?.length) continue;
-      const O = /* @__PURE__ */ new Map();
-      for (const b of I) {
-        const v = b.url;
-        for (const p of d)
-          if (v.endsWith(p)) {
-            const y = v.slice(0, v.length - p.length);
-            O.has(p) || O.set(p, y);
-          }
-      }
-      if (d.every((b) => O.has(b))) {
-        const b = d.map((g) => O.get(g));
-        if (!b.every((g) => g === b[0])) continue;
-        const p = b[0];
-        if (!await (async () => {
-          for (const g of S)
-            if (!await E.match(new Request(p + g))) return !1;
-          return !0;
-        })()) continue;
-        return { assetsBase: p, cacheName: _ };
-      }
-    } catch {
-    }
-  return null;
-}
-async function fn() {
-  const n = [
-    en,
-    tn,
-    nn
-  ].map((r) => (async () => {
-    const o = r + "hello.json", i = await fetch(o, { cache: "no-store" });
-    if (!i.ok) throw new Error(`hello.json not ok from ${o}: ${i.status}`);
-    const f = await i.json().catch(() => {
-      throw new Error(`invalid hello.json from ${o}`);
-    }), d = String(f?.version || "");
-    if (!d) throw new Error(`missing version in hello.json from ${o}`);
-    return { assetsBase: r, remoteVersion: d };
-  })());
-  try {
-    return await Promise.any(n);
-  } catch {
-    throw new Error("[aifw-js] all managed asset sources failed for hello.json");
-  }
-}
+// 扩展补丁：用固定清单校验缓存及镜像，向推理引擎交付同一份字节。
+import { loadManagedAssets } from "./managed-assets.js";
+const rn = "managed", an = "managed", on = "managed", pe = "funstory-ai/neurobert-mini", Se = "ckiplab/bert-tiny-chinese-ner", ge = 1, ve = !0;
 function ln(e) {
   let p = 0;
   typeof A.aifw_default_mask_bits == "function" && (p = A.aifw_default_mask_bits() >>> 0);
@@ -642,41 +516,28 @@ async function mn(e = {}) {
   o === "managed" && (n || r) && (console.warn("[aifw-js] mode=managed is not compatible with legacy wasmBase or modelsBase, ignoring legacy settings."), n = void 0, r = void 0), o === "managed" && (i.mode === "customize" || f.mode === "customize") && (console.warn("[aifw-js] mode=managed is not compatible with customize mode, ignoring customize settings."), i.mode = "managed", f.mode = "managed");
   const d = i.mode || o, S = f.mode || o;
   let _ = f.wasmBase;
-  const E = S === "managed" ? be : f.ortName || be, I = S === "managed" ? ge : f.threads || ge, O = S === "managed" ? ve : f.simd || ve;
+  const I = S === "managed" ? ge : f.threads || ge, O = S === "managed" ? ve : f.simd || ve;
   if (S === "customize" && !_)
     throw new Error("[aifw-js] ort.mode=customize requires ort.wasmBase");
   let b = i.modelsBase;
   const v = d === "managed" ? pe : i.enModelId || pe, p = d === "managed" ? Se : i.zhModelId || Se;
   if (d === "customize" && !b)
     throw new Error("[aifw-js] models.mode=customize requires models.modelsBase");
-  let y = null;
-  if (d === "managed" || S === "managed") {
-    const T = await cn(v, p, E);
-    if (T?.assetsBase && T?.cacheName) {
-      const F = T.assetsBase;
-      d === "managed" && (b = F + D), S === "managed" && (_ = F + te), y = T.cacheName;
-    } else {
-      const F = await fn(), C = F.assetsBase, U = F.remoteVersion;
-      d === "managed" && (b = C + D), S === "managed" && (_ = C + te);
-      const { cacheName: V } = await sn({
-        assetsBase: C,
-        enModelId: v,
-        zhModelId: p,
-        ortName: E,
-        remoteVersion: U
-      });
-      y = V;
-    }
-  }
-  console.info("[aifw-js] modelsBase:", b), console.info("[aifw-js] ortWasmBase:", _), A = await Xe();
+  const assets = d === "managed" || S === "managed" ? await loadManagedAssets(Ue.sha3_256) : null;
+  A = await Xe();
   const g = e.maskConfig || {}, x = ln(g);
   H = await import("./libner-CQY3y5GO.js");
-  const L = {};
-  L.wasmBase = _, L.modelsBase = b, L.threads = I, L.simd = O, y && (L.customCache = { name: y }), H.initEnv(L);
+  H.initEnv({
+    wasmBase: _, modelsBase: b, threads: I, simd: O,
+    verifiedModels: d === "managed" ? assets : null,
+    verifiedWasm: S === "managed" ? assets : null
+  });
   const [B, z] = await Promise.all([
     H.buildNerPipeline(v, { quantized: !0 }).catch((T) => (console.warn("load EN model failed", T), null)),
     H.buildNerPipeline(p, { quantized: !0 }).catch((T) => (console.warn("load ZH model failed", T), null))
   ]);
+  assets?.clear();
+  if (!B && !z) throw new Error("No NER pipeline available");
   $.default = B, $.zh = z || B, z || console.warn("load zh NER model failed, using en model instead."), P = await un(x);
 }
 async function An() {
